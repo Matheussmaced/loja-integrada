@@ -1,6 +1,6 @@
 ﻿'use client'
 
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { StatusBadge } from '@/components/ui/StatusBadge'
@@ -103,7 +103,15 @@ type Tab = 'visao-geral' | 'anuncios' | 'pedidos' | 'configuracoes' | 'logs'
 const payMap: Record<string, 'success' | 'warning' | 'neutral'> = { 'Pago': 'success', 'Aguardando': 'warning' }
 const shipMap: Record<string, 'success' | 'info' | 'warning' | 'error' | 'neutral'> = { 'Entregue': 'success', 'Em trânsito': 'info', 'Aguardando envio': 'warning' }
 
-export default function MarketplacePage() {
+export default function MarketplacePageWrapper() {
+  return (
+    <Suspense fallback={null}>
+      <MarketplacePage />
+    </Suspense>
+  )
+}
+
+function MarketplacePage() {
   const params = useParams()
   const id = params.id as string
   const mp = marketplaceData[id as keyof typeof marketplaceData]
