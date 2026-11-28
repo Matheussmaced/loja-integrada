@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análises — IntegraCert</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#0A6847',
+        'mint-tint': '#E6F4EC',
+        'on-mint-tint': '#004E34',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#E6F4EC',
+        'on-success-container': '#065F46',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#004E34',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0A6847',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#476555',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6F4EC',
+        'light-on-secondary-container': '#004E34',
+        'light-tertiary': '#722D2C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#8F4442',
+        'light-on-tertiary-container': '#FFC5C1',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181D1A',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D7DBD6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F2',
+        'light-surface-container': '#EBEFEA',
+        'light-surface-container-high': '#E5E9E4',
+        'light-surface-container-highest': '#E0E3DE',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#DAE5DC',
+        'light-on-surface-variant': '#525D56',
+        'light-outline': '#6F7A72',
+        'light-outline-variant': '#E2E6E3',
+        'light-inverse-surface': '#2D312E',
+        'light-inverse-on-surface': '#EEF2ED',
+        'light-inverse-primary': '#86D7AE',
+        'dark-primary': '#86D7AE',
+        'dark-on-primary': '#003824',
+        'dark-primary-container': '#0A6847',
+        'dark-on-primary-container': '#93E4BA',
+        'dark-secondary': '#AECEBA',
+        'dark-on-secondary': '#193628',
+        'dark-secondary-container': '#304D3E',
+        'dark-on-secondary-container': '#C9EAD6',
+        'dark-tertiary': '#FFB3AF',
+        'dark-on-tertiary': '#591B1B',
+        'dark-tertiary-container': '#8F4442',
+        'dark-on-tertiary-container': '#FFC5C1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101412',
+        'dark-on-background': '#E0E3DE',
+        'dark-surface': '#101412',
+        'dark-surface-dim': '#101412',
+        'dark-surface-bright': '#363A37',
+        'dark-surface-container-lowest': '#0B0F0D',
+        'dark-surface-container-low': '#181D1A',
+        'dark-surface-container': '#1C211E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#313633',
+        'dark-on-surface': '#E0E3DE',
+        'dark-surface-variant': '#3F4943',
+        'dark-on-surface-variant': '#BEC9C1',
+        'dark-outline': '#89938B',
+        'dark-outline-variant': '#3F4943',
+        'dark-inverse-surface': '#E0E3DE',
+        'dark-inverse-on-surface': '#2D312E',
+        'dark-inverse-primary': '#116C4A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="w-[252px] shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="px-4 pt-5 pb-3 flex flex-col gap-3">
+          <a href="../01-dashboard/Dashboard.html" class="flex items-center gap-2.5 px-2">
+            <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+            </div>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight">IntegraCert</span>
+          </a>
+          <button type="button" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low">
+            <span class="flex items-center gap-2 min-w-0">
+              <span class="w-6 h-6 rounded-sm bg-brand-emerald text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">diamond</span>
+              </span>
+              <span class="font-label text-label-md text-light-on-surface truncate">Elegance</span>
+            </span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+          </button>
+        </div>
+        <nav aria-label="Navegação principal" class="px-3 py-2 flex flex-col gap-0.5">
+          <a href="../01-dashboard/Dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-md">Início</span>
+          </a>
+          <a href="../02-pedidos/Pedidos.html" class="flex items-center justify-between px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[19px]" aria-hidden="true">shopping_bag</span>
+              <span class="font-label text-label-md">Pedidos</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums">24</span>
+          </a>
+          <a href="../03-produtos/Produtos.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">inventory_2</span>
+            <span class="font-label text-label-md">Produtos</span>
+          </a>
+          <a href="../05-estoque/Estoque.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">warehouse</span>
+            <span class="font-label text-label-md">Estoque</span>
+          </a>
+          <a href="../10-clientes/Clientes.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">group</span>
+            <span class="font-label text-label-md">Clientes</span>
+          </a>
+          <div class="my-1.5 border-t border-light-outline-variant"></div>
+          <a href="../09-lojas-virtuais/LojasVirtuais.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">storefront</span>
+            <span class="font-label text-label-md">Lojas virtuais</span>
+          </a>
+          <a href="../06-marketplaces/Marketplaces.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">hub</span>
+            <span class="font-label text-label-md">Marketplaces</span>
+          </a>
+          <a href="../07-fornecedores/Fornecedores.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">factory</span>
+            <span class="font-label text-label-md">Fornecedores</span>
+          </a>
+          <a href="../08-dropshipping/Dropshipping.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">package_2</span>
+            <span class="font-label text-label-md">Dropshipping</span>
+          </a>
+          <a href="../11-envios/Envios.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">local_shipping</span>
+            <span class="font-label text-label-md">Envios</span>
+          </a>
+          <div class="my-1.5 border-t border-light-outline-variant"></div>
+          <a href="../12-analises/Analises.html" class="flex items-center gap-2.5 px-3 py-2 rounded bg-mint-tint text-on-mint-tint font-medium">
+            <span class="material-symbols-outlined text-[19px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-md">Análises</span>
+          </a>
+          <a href="../12-analises/Analises.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">campaign</span>
+            <span class="font-label text-label-md">Marketing</span>
+          </a>
+          <a href="../06-marketplaces/Marketplaces.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">apps</span>
+            <span class="font-label text-label-md">Aplicativos</span>
+          </a>
+          <a href="../13-configuracoes/Configuracoes.html" class="flex items-center gap-2.5 px-3 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span>
+            <span class="font-label text-label-md">Configurações</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-3 flex flex-col gap-2.5 border-t border-light-outline-variant">
+        <div class="rounded-lg bg-mint-tint p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-mint-tint font-semibold">Elegance Store</span>
+            <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-success-container">Ativa</span>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant">elegance.integracert.com.br</p>
+          <a href="../09-lojas-virtuais/LojasVirtuais.html" class="inline-flex items-center justify-center gap-1.5 w-full py-1.5 px-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-on-mint-tint font-label text-label-sm hover:bg-light-surface-container-low">
+            <span>Visualizar loja</span>
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <div class="px-2 py-1 flex items-center justify-between">
+          <div>
+            <span class="font-label text-label-sm text-light-on-surface block">Plano Scale</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant block">Multicanal · Ativo</span>
+          </div>
+          <a href="../13-configuracoes/Configuracoes.html" class="font-label text-label-sm text-light-primary hover:underline">Gerenciar</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-30 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-6 flex items-center justify-between gap-4">
+        <div class="flex-1 max-w-md">
+          <label class="relative flex items-center">
+            <span class="sr-only">Pesquisar</span>
+            <span class="material-symbols-outlined text-[18px] text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Pesquisar pedidos, produtos, clientes..." class="w-full pl-9 pr-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:bg-light-surface-container-lowest focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" aria-label="Notificações" class="relative inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-brand-emerald absolute top-2 right-2"></span>
+          </button>
+          <button type="button" aria-label="Ajuda" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <div class="h-6 w-px bg-light-outline-variant mx-1"></div>
+          <button type="button" class="flex items-center gap-2.5 pl-1 pr-2 py-1 rounded hover:bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSNn8tMuUVKEQBwen8QvsGTf7cBfRYzs0P-8uFS2BU6oJuMpiB0SLyu-k8Y0K72eq8y22EdTAgLIWV6E_loST1RMYiL6q1kepqC0zX0tzD0VchoQzSo1ahJvklbq2gmABHa-A6ofo3XL28nt0w30B4YgRBBa9feVEhZnQ1Qe1Vc1C0XnN61VQebg-ngM43AwHoh8bs7FTBLZ5W53NTVTlihL3q90uVZEwNKMKYYHqaEIKQ80LGhA" alt="Olivia Rhye" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant">
+            <span class="font-label text-label-md text-light-on-surface whitespace-nowrap">Olivia Rhye</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-6 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Análises e relatórios</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-0.5">Desempenho financeiro, conversão por canal e produtos líderes.</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">calendar_today</span>
+            <span>Últimos 30 dias</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+
+        <!-- 3 Core Analytics KPIs -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant block">Faturamento bruto (30d)</span>
+            <div class="flex items-baseline gap-2.5 mt-1">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">R$ 98.420,00</span>
+              <span class="font-label text-label-sm text-on-success-container tabular-nums">↑ 22,4%</span>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant block">Evolução de pedidos</span>
+            <div class="flex items-baseline gap-2.5 mt-1">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">1.248</span>
+              <span class="font-label text-label-sm text-on-success-container tabular-nums">↑ 16,1%</span>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant block">Ticket médio</span>
+            <div class="flex items-baseline gap-2.5 mt-1">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">R$ 264,50</span>
+              <span class="font-label text-label-sm text-on-success-container tabular-nums">↑ 5,4%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Faturamento ao longo do tempo -->
+          <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <h2 class="font-title text-title-md text-light-on-surface">Faturamento ao longo do tempo</h2>
+            <svg viewBox="0 0 600 180" class="w-full h-44" role="img" aria-label="Faturamento mensal">
+              <g stroke="#E2E6E3" stroke-width="1" stroke-dasharray="3 3">
+                <line x1="0" y1="30" x2="600" y2="30"></line>
+                <line x1="0" y1="80" x2="600" y2="80"></line>
+                <line x1="0" y1="130" x2="600" y2="130"></line>
+              </g>
+              <path d="M20,130 L110,110 L200,95 L290,104 L380,68 L470,54 L560,28" fill="none" stroke="#0A6847" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="560" cy="28" r="4" fill="#0A6847"></circle>
+              <g fill="#6F7A72" font-family="Commissioner, sans-serif" font-size="11" text-anchor="middle">
+                <text x="20" y="165">Sem 1</text>
+                <text x="200" y="165">Sem 2</text>
+                <text x="380" y="165">Sem 3</text>
+                <text x="560" y="165">Sem 4</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Comparação entre canais -->
+          <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4">
+            <h2 class="font-title text-title-md text-light-on-surface">Comparação entre canais</h2>
+            <div class="flex flex-col gap-3.5">
+              <div>
+                <div class="flex justify-between font-label text-label-sm mb-1">
+                  <span class="text-light-on-surface">Loja virtual (Elegance)</span>
+                  <span class="tabular-nums text-light-on-surface">46% · R$ 45.273</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-primary rounded-full" style="width: 46%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-label text-label-sm mb-1">
+                  <span class="text-light-on-surface">Mercado Livre</span>
+                  <span class="tabular-nums text-light-on-surface">31% · R$ 30.510</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-warning rounded-full" style="width: 31%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-label text-label-sm mb-1">
+                  <span class="text-light-on-surface">Shopee</span>
+                  <span class="tabular-nums text-light-on-surface">16% · R$ 15.747</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-light-tertiary rounded-full" style="width: 16%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between font-label text-label-sm mb-1">
+                  <span class="text-light-on-surface">Amazon Brasil</span>
+                  <span class="tabular-nums text-light-on-surface">7% · R$ 6.890</span>
+                </div>
+                <div class="h-2 rounded-full bg-light-surface-container overflow-hidden">
+                  <div class="h-full bg-info rounded-full" style="width: 7%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Produtos mais vendidos -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">Produtos mais vendidos</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Produto</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Canal líder</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant text-right">Unidades</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant text-right">Receita gerada</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface">Tênis Urbano Minimalista</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface-variant">Loja virtual</td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums">184</td>
+                  <td class="py-3 px-4 font-title text-title-md text-light-on-surface text-right tabular-nums">R$ 53.341,60</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface">Smartwatch Pulse Esmeralda</td>
+                  <td class="py-3 px-4 font-body text-body-sm text-light-on-surface-variant">Mercado Livre</td>
+                  <td class="py-3 px-4 font-body text-body-md text-light-on-surface text-right tabular-nums">72</td>
+                  <td class="py-3 px-4 font-title text-title-md text-light-on-surface text-right tabular-nums">R$ 39.528,00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

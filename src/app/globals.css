@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-emerald: #0A6847;
+  --color-mint-tint: #E6F4EC;
+  --color-on-mint-tint: #004E34;
+  --color-success: #059669;
+  --color-on-success: #1C1C1C;
+  --color-success-container: #E6F4EC;
+  --color-on-success-container: #065F46;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #92400E;
+  --color-info: #1D4ED8;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #DBEAFE;
+  --color-on-info-container: #1E40AF;
+  --color-light-primary: #004E34;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #0A6847;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #476555;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #E6F4EC;
+  --color-light-on-secondary-container: #004E34;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #F7FAF8;
+  --color-light-on-background: #181D1A;
+  --color-light-surface: #F7FAF8;
+  --color-light-surface-bright: #FFFFFF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F5F2;
+  --color-light-surface-container: #EBEFEA;
+  --color-light-surface-container-high: #E5E9E4;
+  --color-light-surface-container-highest: #E0E3DE;
+  --color-light-on-surface: #181D1A;
+  --color-light-surface-variant: #DAE5DC;
+  --color-light-on-surface-variant: #525D56;
+  --color-light-outline: #6F7A72;
+  --color-light-outline-variant: #E2E6E3;
+
+  --text-display-lg: 36px;
+  --text-display-lg-mobile: 28px;
+  --text-headline-lg: 26px;
+  --text-headline-lg-mobile: 22px;
+  --text-headline-md: 20px;
+  --text-title-lg: 18px;
+  --text-title-md: 15px;
+  --text-body-lg: 15px;
+  --text-body-md: 14px;
+  --text-body-sm: 13px;
+  --text-label-lg: 14px;
+  --text-label-md: 13px;
+  --text-label-sm: 12px;
+  --text-mono-sm: 12px;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --transition-duration-state-change: 120ms;
+}
+
+@layer utilities {
+  .font-display { font-family: "Red Hat Display", sans-serif; }
+  .font-headline { font-family: "Red Hat Display", sans-serif; }
+  .font-title { font-family: "Commissioner", sans-serif; }
+  .font-body { font-family: "Commissioner", sans-serif; }
+  .font-label { font-family: "Commissioner", sans-serif; }
+  .font-mono { font-family: "Spline Sans Mono", monospace; }
+
+  .text-display-lg { font-size: 36px; line-height: 44px; letter-spacing: -0.5px; font-weight: 700; }
+  .text-display-lg-mobile { font-size: 28px; line-height: 34px; letter-spacing: -0.25px; font-weight: 700; }
+  .text-headline-lg { font-size: 26px; line-height: 32px; letter-spacing: -0.3px; font-weight: 700; }
+  .text-headline-lg-mobile { font-size: 22px; line-height: 28px; letter-spacing: -0.2px; font-weight: 700; }
+  .text-headline-md { font-size: 20px; line-height: 26px; letter-spacing: -0.2px; font-weight: 600; }
+  .text-title-lg { font-size: 18px; line-height: 24px; letter-spacing: -0.1px; font-weight: 600; }
+  .text-title-md { font-size: 15px; line-height: 22px; font-weight: 600; }
+  .text-body-lg { font-size: 15px; line-height: 22px; font-weight: 400; }
+  .text-body-md { font-size: 14px; line-height: 20px; font-weight: 400; }
+  .text-body-sm { font-size: 13px; line-height: 18px; font-weight: 400; }
+  .text-label-lg { font-size: 14px; line-height: 20px; font-weight: 500; }
+  .text-label-md { font-size: 13px; line-height: 18px; font-weight: 500; }
+  .text-label-sm { font-size: 12px; line-height: 16px; letter-spacing: 0.1px; font-weight: 500; }
+  .text-mono-sm { font-size: 12px; line-height: 16px; font-weight: 500; font-family: "Spline Sans Mono", monospace; }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in-right {
+    from { opacity: 0; transform: translateX(16px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+
+  .animate-fade-in { animation: fade-in 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .animate-slide-in-right { animation: slide-in-right 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .animate-scale-in { animation: scale-in 200ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+  .skeleton {
+    background: linear-gradient(90deg, #EBEFEA 25%, #F1F5F2 50%, #EBEFEA 75%);
+    background-size: 400px 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  .transition-hover {
+    transition: all 120ms ease-out;
+  }
+  .transition-hover:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 78, 52, 0.08);
+  }
+}
+
+body {
+  background-color: var(--color-light-surface);
+  color: var(--color-light-on-surface);
+  font-family: "Commissioner", sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
