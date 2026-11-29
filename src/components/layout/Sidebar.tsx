@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
+import { useApi } from '@/lib/api'
+import type { MeDto, StoreDto } from '@/types/api'
 
 type NavItem = {
   href: string
@@ -12,14 +14,9 @@ type NavItem = {
   badge?: number
 }
 
-const stores = [
-  { id: 'elegance', name: 'Elegance Store', icon: 'diamond', domain: 'elegance.integracert.com.br', status: 'Ativa' },
-  { id: 'outlet', name: 'Elegance Outlet', icon: 'storefront', domain: 'outlet.elegance.com.br', status: 'Manutenção' },
-]
-
 const primaryNav: NavItem[] = [
   { href: '/', label: 'Início', icon: 'home' },
-  { href: '/pedidos', label: 'Pedidos', icon: 'shopping_bag', badge: 24 },
+  { href: '/pedidos', label: 'Pedidos', icon: 'shopping_bag' },
   { href: '/produtos', label: 'Produtos', icon: 'inventory_2' },
   { href: '/estoque', label: 'Estoque', icon: 'warehouse' },
   { href: '/clientes', label: 'Clientes', icon: 'group' },
@@ -83,10 +80,29 @@ function NavDivider() {
   return <div className="my-1.5 border-t border-light-outline-variant" />
 }
 
+const statusLabel: Record<string, string> = { ACTIVE: 'Ativa', MAINTENANCE: 'Manutenção', DISABLED: 'Desativada' }
+
 export function Sidebar() {
   const pathname = usePathname()
   const [storeOpen, setStoreOpen] = useState(false)
-  const [activeStore, setActiveStore] = useState(stores[0])
+  const { data: me } = useApi<MeDto>('/auth/me')
+  const { data: storeList } = useApi<StoreDto[]>(me && me.role !== 'DISTRIBUTOR' ? '/stores' : null)
+  const stores = (storeList ?? []).map((s) => ({
+    id: s.id,
+    name: s.name,
+    icon: 'storefront',
+    domain: s.url.replace(/^https?:\/\//, ''),
+    url: s.url,
+    status: statusLabel[s.status],
+  }))
+  const [activeId, setActiveId] = useState<string>()
+  const activeStore = stores.find((s) => s.id === activeId) ?? stores[0]
+  const setActiveStore = (s: { id: string }) => setActiveId(s.id)
+  const sub = me?.subscription
+  const { data: orderInfo } = useApi<{ counts: Record<string, number> }>(me ? '/orders?pageSize=1' : null)
+  const toShip = orderInfo?.counts.PAID
+  const primary = primaryNav.map((n) => (n.href === '/pedidos' && toShip ? { ...n, badge: toShip } : n))
+  const nav = me?.role === 'DISTRIBUTOR' ? channelsNav.filter((n) => ['/fornecedores', '/dropshipping', '/envios'].includes(n.href)) : channelsNav
 
   return (
     <aside className="w-[252px] shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant flex flex-col justify-between min-h-screen">
@@ -99,6 +115,7 @@ export function Sidebar() {
             <span className="font-headline text-title-lg text-light-on-surface tracking-tight">IntegraCert</span>
           </Link>
 
+          {activeStore ? (
           <div className="relative">
             <button
               type="button"
@@ -156,18 +173,24 @@ export function Sidebar() {
               </div>
             )}
           </div>
+          ) : me && me.role !== 'DISTRIBUTOR' ? (
+            <Link href="/lojas" className="flex items-center gap-2 px-2.5 py-2 rounded-lg border border-dashed border-light-outline-variant text-light-primary font-label text-label-md hover:bg-mint-tint">
+              <span className="material-symbols-outlined text-[18px]">add</span> Criar minha loja
+            </Link>
+          ) : null}
         </div>
 
         <nav aria-label="Navegação principal" className="px-3 py-2 flex flex-col gap-0.5">
-          {primaryNav.map((item) => <NavLink key={item.href} item={item} pathname={pathname} />)}
+          {primary.map((item) => <NavLink key={item.href} item={item} pathname={pathname} />)}
           <NavDivider />
-          {channelsNav.map((item) => <NavLink key={item.href} item={item} pathname={pathname} />)}
+          {nav.map((item) => <NavLink key={item.href} item={item} pathname={pathname} />)}
           <NavDivider />
           {analyticsNav.map((item) => <NavLink key={item.href} item={item} pathname={pathname} />)}
         </nav>
       </div>
 
       <div className="p-3 flex flex-col gap-2.5 border-t border-light-outline-variant">
+        {activeStore && (
         <div className="rounded-xl bg-mint-tint p-3 flex flex-col gap-2">
           <div className="flex items-center justify-between">
             <span className="font-label text-label-sm text-on-mint-tint font-semibold">{activeStore.name}</span>
@@ -180,7 +203,7 @@ export function Sidebar() {
           </div>
           <p className="font-body text-body-sm text-light-on-surface-variant">{activeStore.domain}</p>
           <a
-            href={`https://${activeStore.domain}`}
+            href={activeStore.url}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 w-full py-1.5 px-2.5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-on-mint-tint font-label text-label-sm hover:bg-light-surface-container-low active:scale-95 transition-all duration-[120ms]"
@@ -189,10 +212,11 @@ export function Sidebar() {
             <span className="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
           </a>
         </div>
+        )}
         <div className="px-2 py-1 flex items-center justify-between">
           <div>
-            <span className="font-label text-label-sm text-light-on-surface block">Plano Scale</span>
-            <span className="font-body text-body-sm text-light-on-surface-variant block">Multicanal · Ativo</span>
+            <span className="font-label text-label-sm text-light-on-surface block">{sub?.plan.name ?? 'Sem plano'}</span>
+            <span className="font-body text-body-sm text-light-on-surface-variant block">{sub ? (sub.status === 'ACTIVE' || sub.status === 'TRIALING' ? 'Ativo' : 'Pendente') : 'Escolha um plano'}</span>
           </div>
           <Link href="/configuracoes" className="font-label text-label-sm text-light-primary hover:underline transition-all duration-[120ms]">
             Gerenciar

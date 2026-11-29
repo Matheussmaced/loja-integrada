@@ -1,0 +1,307 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  SELLER
+  DISTRIBUTOR
+}
+
+enum PlanType {
+  SELLER
+  SELLER_DROP
+  DISTRIBUTOR
+}
+
+enum SubscriptionStatus {
+  INCOMPLETE
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELED
+}
+
+enum StoreStatus {
+  ACTIVE
+  MAINTENANCE
+  DISABLED
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum MarketplaceProvider {
+  MERCADO_LIVRE
+  SHOPEE
+  AMAZON
+  MAGALU
+}
+
+enum ListingStatus {
+  PENDING
+  PUBLISHED
+  PAUSED
+  ERROR
+}
+
+enum OrderSource {
+  STORE
+  MERCADO_LIVRE
+  SHOPEE
+  AMAZON
+  MAGALU
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  DELIVERED
+  CANCELED
+  REFUNDED
+}
+
+model User {
+  id              String   @id @default(cuid())
+  name            String
+  email           String   @unique
+  passwordHash    String
+  role            Role     @default(SELLER)
+  active          Boolean  @default(true)
+  /// Stripe Connect (conta Express que recebe as vendas / repasses)
+  stripeAccountId String?  @unique
+  payoutsEnabled  Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  subscription        Subscription?
+  stores              Store[]
+  products            Product[]
+  marketplaceAccounts MarketplaceAccount[]
+  orders              Order[]
+}
+
+model Plan {
+  id                     String   @id @default(cuid())
+  slug                   String   @unique
+  name                   String
+  type                   PlanType
+  priceCents             Int
+  currency               String   @default("brl")
+  stripePriceId          String?
+  maxProducts            Int      @default(100)
+  maxStores              Int      @default(1)
+  maxMarketplaceAccounts Int      @default(2)
+  allowCustomDomain      Boolean  @default(false)
+  active                 Boolean  @default(true)
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  subscriptions Subscription[]
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  userId               String             @unique
+  planId               String
+  status               SubscriptionStatus @default(INCOMPLETE)
+  stripeCustomerId     String?            @unique
+  stripeSubscriptionId String?            @unique
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime           @default(now())
+  updatedAt            DateTime           @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan Plan @relation(fields: [planId], references: [id])
+}
+
+model Store {
+  id           String      @id @default(cuid())
+  ownerId      String
+  name         String
+  subdomain    String      @unique
+  customDomain String?     @unique
+  status       StoreStatus @default(ACTIVE)
+  theme        Json?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  owner    User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  products StoreProduct[]
+  orders   Order[]
+
+  @@index([ownerId])
+}
+
+model Product {
+  id                 String        @id @default(cuid())
+  ownerId            String
+  sku                String
+  title              String
+  description        String?       @db.Text
+  brand              String?
+  category           String?
+  priceCents         Int
+  costCents          Int?
+  stock              Int           @default(0)
+  minStock           Int           @default(0)
+  location           String?
+  promoPriceCents    Int?
+  weightGrams        Int?
+  widthCm            Float?
+  heightCm           Float?
+  lengthCm           Float?
+  gtin               String?
+  images             Json?
+  attributes         Json?
+  status             ProductStatus @default(DRAFT)
+  /// Distribuidor: disponibiliza no catálogo de dropshipping
+  dropshipEnabled    Boolean       @default(false)
+  dropshipPriceCents Int?
+  /// Vendedor drop: produto importado de um distribuidor
+  sourceProductId    String?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  owner         User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  sourceProduct Product?        @relation("DropshipSource", fields: [sourceProductId], references: [id], onDelete: SetNull)
+  imports       Product[]       @relation("DropshipSource")
+  stores        StoreProduct[]
+  listings      Listing[]
+  orderItems    OrderItem[]
+  movements     StockMovement[]
+
+  @@unique([ownerId, sku])
+  @@index([dropshipEnabled, status])
+}
+
+model StoreProduct {
+  storeId   String
+  productId String
+  visible   Boolean @default(true)
+
+  store   Store   @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([storeId, productId])
+}
+
+model MarketplaceAccount {
+  id               String              @id @default(cuid())
+  userId           String
+  provider         MarketplaceProvider
+  externalSellerId String
+  nickname         String?
+  /// tokens criptografados (AES-256-GCM)
+  accessToken      String              @db.Text
+  refreshToken     String?             @db.Text
+  expiresAt        DateTime?
+  active           Boolean             @default(true)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listings Listing[]
+
+  @@unique([provider, externalSellerId])
+  @@index([userId])
+}
+
+model Listing {
+  id         String        @id @default(cuid())
+  productId  String
+  accountId  String
+  externalId String?
+  url        String?       @db.Text
+  status     ListingStatus @default(PENDING)
+  error      String?       @db.Text
+  lastSyncAt DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  product Product            @relation(fields: [productId], references: [id], onDelete: Cascade)
+  account MarketplaceAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, accountId])
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  sellerId              String
+  storeId               String?
+  source                OrderSource @default(STORE)
+  externalId            String?
+  status                OrderStatus @default(PENDING)
+  customerName          String
+  customerEmail         String
+  shippingAddress       Json?
+  totalCents            Int
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?     @unique
+  /// comissão da plataforma retida nesta venda
+  platformFeeCents      Int?
+  paidAt                DateTime?
+  trackingCode          String?
+  createdAt             DateTime    @default(now())
+  updatedAt             DateTime    @updatedAt
+
+  seller User        @relation(fields: [sellerId], references: [id])
+  store  Store?      @relation(fields: [storeId], references: [id], onDelete: SetNull)
+  items  OrderItem[]
+
+  @@unique([source, externalId])
+  @@index([sellerId, status])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  productId      String?
+  title          String
+  quantity       Int
+  unitPriceCents Int
+  /// repasse ao distribuidor quando o item é dropshipping
+  supplierId     String?
+  supplierCents  Int?
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+}
+
+enum MovementType {
+  IN
+  OUT
+  ADJUST
+  SALE
+}
+
+model StockMovement {
+  id        String       @id @default(cuid())
+  productId String
+  type      MovementType
+  /// variação com sinal (+ entrada, - saída)
+  quantity  Int
+  balance   Int
+  reason    String?
+  createdAt DateTime     @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId, createdAt])
+}
+
+/// Eventos do webhook já processados (idempotência: o Stripe pode reenviar)
+model StripeEvent {
+  id        String   @id
+  type      String
+  createdAt DateTime @default(now())
+}
